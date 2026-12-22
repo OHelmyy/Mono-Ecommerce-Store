@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+
+@theme {
+  /* Fonts */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* Colors */
+  --color-background: #F4F1EB;
+  --color-on-background: #171717;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #171717;
+  --color-surface-container-low: #FAF8F5;
+  --color-surface-container: #EBE7E0;
+  --color-surface-container-high: #E6E2DB;
+
+  --color-primary: #171717;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #313030;
+
+  --color-accent: #C5E86C;
+  --color-on-accent: #171717;
+  --color-accent-hover: #B1D35A;
+
+  --color-secondary: #DAD6CF;
+  --color-on-secondary: #171717;
+  --color-secondary-text: #77736D;
+  --color-on-surface-muted: #615E58;
+
+  --color-outline: #DAD6CF;
+  --color-outline-strong: #171717;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD5;
+  --color-on-error-container: #410002;
+
+  --color-success: #273500;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #C5E86C;
+  --color-on-success-container: #171717;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
