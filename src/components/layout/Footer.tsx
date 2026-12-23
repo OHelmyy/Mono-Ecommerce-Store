@@ -1,36 +1,36 @@
-import { Link, useLocation } from 'react-router'
-import { Container } from '../ui/Container'
+import { Link, useLocation } from "react-router";
+import { Container } from "../ui/Container";
 
 const shopLinks = [
-  { to: '/shop', label: 'All Pieces' },
-  { to: '/shop?category=outerwear', label: 'Outerwear' },
-  { to: '/shop?category=knitwear', label: 'Knitwear' },
-  { to: '/shop?category=living', label: 'Everyday Living' },
-]
+  { to: "/shop", label: "All Pieces" },
+  { to: "/shop?category=outerwear", label: "Outerwear" },
+  { to: "/shop?category=knitwear", label: "Knitwear" },
+  { to: "/shop?category=living", label: "Everyday Living" },
+];
 
 const clientCareLinks = [
-  { to: '/shipping', label: 'Shipping & Returns' },
-  { to: '/size-guide', label: 'Size & Fit Guide' },
-  { to: '/material-care', label: 'Material Care' },
-  { to: '/contact', label: 'Contact Studio' },
-]
+  { to: "/shipping", label: "Shipping & Returns" },
+  { to: "/size-guide", label: "Size & Fit Guide" },
+  { to: "/material-care", label: "Material Care" },
+  { to: "/contact", label: "Contact Studio" },
+];
 
 const socialLinks = [
-  { label: 'IG', href: '#instagram', ariaLabel: 'Instagram' },
-  { label: 'PI', href: '#pinterest', ariaLabel: 'Pinterest' },
-  { label: 'YT', href: '#youtube', ariaLabel: 'YouTube' },
-]
+  { label: "IG", href: "#instagram", ariaLabel: "Instagram" },
+  { label: "PI", href: "#pinterest", ariaLabel: "Pinterest" },
+  { label: "YT", href: "#youtube", ariaLabel: "YouTube" },
+];
 
 export default function Footer() {
-  const { pathname } = useLocation()
+  const { pathname } = useLocation();
 
-  const isCart = pathname.startsWith('/cart')
+  const isCart = pathname.startsWith("/cart");
   const isMinimal =
-    pathname.startsWith('/checkout') ||
-    pathname.startsWith('/order-confirmation') ||
-    pathname.startsWith('/orders') ||
-    pathname.startsWith('/profile') ||
-    pathname.startsWith('/account')
+    pathname.startsWith("/checkout") ||
+    pathname.startsWith("/order-confirmation") ||
+    pathname.startsWith("/orders") ||
+    pathname.startsWith("/profile") ||
+    pathname.startsWith("/account");
 
   if (isMinimal) {
     return (
@@ -47,7 +47,7 @@ export default function Footer() {
           </p>
         </Container>
       </footer>
-    )
+    );
   }
 
   if (isCart) {
@@ -74,15 +74,15 @@ export default function Footer() {
           </p>
         </Container>
       </footer>
-    )
+    );
   }
 
   return (
     <footer className="border-t border-outline bg-background py-12 md:py-16">
       <Container>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10">
           {/* Brand */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div className="col-span-2 lg:col-span-5 flex flex-col justify-between gap-6">
             <div className="space-y-3 max-w-xs">
               <Link
                 to="/"
@@ -96,13 +96,14 @@ export default function Footer() {
               </p>
             </div>
 
-            <p className="text-[11px] font-medium uppercase tracking-[0.8px] text-secondary-text">
-              © 2026 MONO STUDIO AB. ALL RIGHTS RESERVED.
+            <p className="hidden lg:block text-[11px] font-medium uppercase tracking-[0.8px] text-secondary-text">
+              © 2026 MONO STUDIO AB · Portfolio project by Omar · ALL RIGHTS
+              RESERVED.
             </p>
           </div>
 
           {/* Shop */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-1 lg:col-span-2 space-y-3 lg:space-y-4">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.8px] text-secondary-text">
               SHOP
             </h2>
@@ -121,7 +122,7 @@ export default function Footer() {
           </div>
 
           {/* Client Care */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-1 lg:col-span-2 space-y-3 lg:space-y-4">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.8px] text-secondary-text">
               CLIENT CARE
             </h2>
@@ -140,7 +141,7 @@ export default function Footer() {
           </div>
 
           {/* Connect */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-3 lg:space-y-4">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.8px] text-secondary-text">
               CONNECT
             </h2>
@@ -156,12 +157,14 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <p className="text-sm text-secondary-text">
-              Krukmakargatan 24, Stockholm
-            </p>
+            <p className="text-sm text-secondary-text">Cairo , Egypt</p>
           </div>
         </div>
+
+        <p className="lg:hidden mt-6 pt-4 border-t border-outline text-[11px] font-medium uppercase tracking-[0.8px] text-secondary-text">
+          © 2026 MONO STUDIO AB · Portfolio project by Omar
+        </p>
       </Container>
     </footer>
-  )
+  );
 }
