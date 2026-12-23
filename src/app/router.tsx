@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import { MainLayout } from '../components/layout/MainLayout'
 import { HomePage } from '../pages/HomePage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
+import { ShopPage } from '../pages/ShopPage'
 
 export const router = createBrowserRouter([
   {
@@ -11,12 +12,7 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       {
         path: 'shop',
-        element: (
-          <PlaceholderPage
-            title="Shop"
-            description="Product catalog with search, category filters, sorting, and pagination will be built in Phase 4."
-          />
-        ),
+        element: <ShopPage />,
       },
       {
         path: 'collections',

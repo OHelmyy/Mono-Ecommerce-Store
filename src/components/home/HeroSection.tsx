@@ -76,7 +76,7 @@ export function HeroSection() {
         <div className="order-1 lg:order-2 lg:col-span-7">
           <div className="relative aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[560px] bg-surface-container border border-outline rounded-xs overflow-hidden group">
             <img
-              src="https://lh3.googleusercontent.com/aida/ALJJyrBbEExC9VVOxstUYlypWqlridkRfv6WfbTRSoEUB6PaCcIXD6CZCMnbog54o4U0THBmefgX4waI2PxPNzhhFyYjsYMIj75gQs5Nxp3EcEUnJFgSF93p2e8D5OD7_C4QEZxGoAqXFQVIIAihGDcrFA7MU3U1zAbmYgxOUffFBk5qaiPWSh5HT-3LRofQFbLRLCdzlPIE_viLcTU0cp58aP7plwVnJI7-ADw2UEDRF8pf-1CaBe045bf05g"
+              src="/images/hero.jpg"
               alt="Model wearing MONO oversized charcoal wool overcoat and cream trousers in a sunlit minimalist concrete gallery"
               className="w-full h-full object-cover transition-transform duration-400 ease-out group-hover:scale-[1.02]"
             />

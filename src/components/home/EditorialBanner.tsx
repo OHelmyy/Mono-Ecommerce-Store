@@ -8,7 +8,7 @@ export function EditorialBanner() {
       <div className="bg-surface border border-outline rounded-xs grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
         <div className="lg:col-span-7 bg-surface-container">
           <img
-            src="https://lh3.googleusercontent.com/aida/ALJJyrCSU4PqLL0BG_w2FYB50OBIXCGUISL5LmsRuVgFMrqQKmwW7OPXtzNyUTNu0HyfBgcKma3rKrFYS8iKF5WLxfGOJeJESfq-HDwVx4L8whokdHqkHrldio3E1oObkvf3UIQoRxJdkeGTXSlnxnvS3vQjVqvaA0J_yRLw_V4hmnGPaElonxRMcV-vhDQvCUHY8sFs55Sm6KQZsxgbS5_ZcTUKMYlrAP2PIFnbH1Uo5dv3dnnK-YdlKIoaSA"
+            src="/images/editorial-banner.jpg"
             alt="Minimalist stoneware ceramics, natural linen, and structured leather bag on travertine plinth"
             className="w-full h-full min-h-[280px] lg:min-h-[400px] object-cover"
           />
