@@ -1,7 +1,10 @@
 import { createBrowserRouter } from 'react-router'
 import { MainLayout } from '../components/layout/MainLayout'
 import { CartPage } from '../pages/CartPage'
+import { CheckoutPage } from '../pages/CheckoutPage'
 import { HomePage } from '../pages/HomePage'
+import { OrderConfirmationPage } from '../pages/OrderConfirmationPage'
+import { OrdersPage } from '../pages/OrdersPage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
 import { ProductDetailsPage } from '../pages/ProductDetailsPage'
 import { ShopPage } from '../pages/ShopPage'
@@ -49,30 +52,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'checkout',
-        element: (
-          <PlaceholderPage
-            title="Checkout"
-            description="Demo checkout flow will be built in Phase 7."
-          />
-        ),
+        element: <CheckoutPage />,
       },
       {
         path: 'order-confirmation',
-        element: (
-          <PlaceholderPage
-            title="Order Confirmation"
-            description="Demo order confirmation details will be built in Phase 7."
-          />
-        ),
+        element: <OrderConfirmationPage />,
       },
       {
         path: 'orders',
-        element: (
-          <PlaceholderPage
-            title="Order History"
-            description="Local demo order history will be built in Phase 7."
-          />
-        ),
+        element: <OrdersPage />,
       },
       {
         path: '*',
