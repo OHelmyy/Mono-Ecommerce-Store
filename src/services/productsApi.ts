@@ -70,6 +70,11 @@ export const productsApi = baseApi.injectEndpoints({
       providesTags: ['Product'],
     }),
 
+    getProductById: builder.query<Product, number | string>({
+      query: (id) => `/products/${id}`,
+      providesTags: ['Product'],
+    }),
+
     getCategories: builder.query<Category[], void>({
       query: () => '/products/categories',
       transformResponse: (categories: Category[]) =>
@@ -111,6 +116,7 @@ export const productsApi = baseApi.injectEndpoints({
 
 export const {
   useGetProductsQuery,
+  useGetProductByIdQuery,
   useGetCategoriesQuery,
   useGetProductsByCategoryQuery,
   useSearchProductsQuery,
