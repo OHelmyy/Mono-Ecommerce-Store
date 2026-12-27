@@ -2,7 +2,7 @@
 
 A minimalist, mobile-first e-commerce storefront built with **React**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **Redux Toolkit**, **RTK Query**, **React Router**, **React Hook Form**, **Zod**, and **Sonner**.
 
-> **Live Demo:** [https://your-live-demo-url.vercel.app](https://your-live-demo-url.vercel.app)  
+> **Live Demo:** [https://your-live-demo-url.vercel.app](https://mono-ecommerce-store.vercel.app/about)  
 > **Portfolio Project** by **Omar Helmy** — Powered by [DummyJSON](https://dummyjson.com) and browser `localStorage`. Payment and checkout are simulated for demo purposes.
 
 ## Development Journey
