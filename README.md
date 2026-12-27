@@ -1,78 +1,36 @@
-# React + TypeScript + Vite
+# MONO — Editorial Fashion & Lifestyle Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimalist, mobile-first e-commerce storefront built with **React**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **Redux Toolkit**, **RTK Query**, **React Router**, **React Hook Form**, **Zod**, and **Sonner**.
 
-Currently, two official plugins are available:
+> **Live Demo:** [https://your-live-demo-url.vercel.app](https://your-live-demo-url.vercel.app)  
+> **Portfolio Project** by **Omar Helmy** — Powered by [DummyJSON](https://dummyjson.com) and browser `localStorage`. Payment and checkout are simulated for demo purposes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development Journey
 
-## React Compiler
+This project was built through a structured, spec-driven workflow:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+1. **Architecture & Planning**: Used **Claude** to plan the 8-phase roadmap and architecture in [MONO_Ecommerce_Full_Project_Plan.md](./MONO_Ecommerce_Full_Project_Plan.md).
+2. **UI/UX Design**: Designed the desktop and mobile storefronts in [**Google Stitch**](https://stitch.google.com/projects/16692154752824150031) and documented the tokens in [mono_design_system.md](./mono_design_system.md).
+3. **Guidance**: Guided phase-by-phase with **Antigravity** to keep in track with the plan, using both markdown specs as the single source of truth.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Features
 
-## Expanding the ESLint configuration
+- **Editorial Storefront**: Warm off-white (`#F4F1EB`), near-black (`#171717`), and vibrant lime (`#C5E86C`) design system with `Space Grotesk` and `Inter`.
+- **Product Discovery**: Curated fashion & accessories catalog with debounced search, category filters, sorting, pagination, and URL search-param persistence.
+- **Product Details**: Image gallery, quantity selector, wishlist toggle, and related pieces.
+- **Cart & Wishlist**: Slide-out cart drawer, full `/cart` and `/wishlist` pages, and automatic `localStorage` persistence.
+- **Demo Checkout & Orders**: Validated checkout form (`React Hook Form` + `Zod`), order confirmation, and local order history (`/orders`).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Build & Lint
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run lint
+npm run build
 ```
