@@ -1,5 +1,11 @@
 import { Heart } from 'lucide-react'
 import { Link } from 'react-router'
+import { toast } from 'sonner'
+import {
+  selectIsInWishlist,
+  toggleWishlist,
+} from '../../features/wishlist/wishlistSlice'
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import type { Product } from '../../types/product'
 
 interface ProductCardProps {
@@ -7,7 +13,18 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const dispatch = useAppDispatch()
+  const isInWishlist = useAppSelector(selectIsInWishlist(product.id))
   const hasDiscount = product.discountPercentage >= 10
+
+  function handleWishlistToggle() {
+    dispatch(toggleWishlist(product))
+    toast.success(
+      isInWishlist
+        ? `Removed ${product.title} from wishlist.`
+        : `Saved ${product.title} to wishlist.`,
+    )
+  }
 
   return (
     <article className="group bg-surface border border-outline rounded-xs overflow-hidden flex flex-col hover:border-outline-strong transition-colors duration-150">
@@ -29,10 +46,18 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <button
           type="button"
-          aria-label={`Save ${product.title} to wishlist`}
+          onClick={handleWishlistToggle}
+          aria-label={
+            isInWishlist
+              ? `Remove ${product.title} from wishlist`
+              : `Save ${product.title} to wishlist`
+          }
           className="absolute top-3 right-3 h-8 w-8 rounded-full bg-surface/90 border border-outline flex items-center justify-center text-on-surface hover:border-outline-strong transition-colors duration-150 cursor-pointer"
         >
-          <Heart className="w-4 h-4" strokeWidth={1.75} />
+          <Heart
+            className={`w-4 h-4 ${isInWishlist ? 'fill-primary text-primary' : ''}`}
+            strokeWidth={1.75}
+          />
         </button>
       </div>
 

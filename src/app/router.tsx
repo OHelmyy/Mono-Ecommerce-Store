@@ -1,9 +1,11 @@
 import { createBrowserRouter } from 'react-router'
 import { MainLayout } from '../components/layout/MainLayout'
+import { CartPage } from '../pages/CartPage'
 import { HomePage } from '../pages/HomePage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
 import { ProductDetailsPage } from '../pages/ProductDetailsPage'
 import { ShopPage } from '../pages/ShopPage'
+import { WishlistPage } from '../pages/WishlistPage'
 
 export const router = createBrowserRouter([
   {
@@ -39,21 +41,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'wishlist',
-        element: (
-          <PlaceholderPage
-            title="Wishlist"
-            description="Saved items will be persisted in Redux and LocalStorage in Phase 6."
-          />
-        ),
+        element: <WishlistPage />,
       },
       {
         path: 'cart',
-        element: (
-          <PlaceholderPage
-            title="Shopping Bag"
-            description="Your shopping bag and order summary will be built in Phase 6."
-          />
-        ),
+        element: <CartPage />,
       },
       {
         path: 'checkout',

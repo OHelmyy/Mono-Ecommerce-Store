@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
+import { openCartDrawer, selectCartCount } from "../../features/cart/cartSlice";
+import { selectWishlistCount } from "../../features/wishlist/wishlistSlice";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { Container } from "../ui/Container";
 
 const navLinks = [
@@ -12,6 +15,9 @@ const navLinks = [
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const dispatch = useAppDispatch();
+  const cartCount = useAppSelector(selectCartCount);
+  const wishlistCount = useAppSelector(selectWishlistCount);
 
   return (
     <header className="sticky top-0 z-40 bg-background border-b border-outline">
@@ -80,30 +86,32 @@ export default function Navbar() {
           >
             <Heart className="h-[18px] w-[18px]" strokeWidth={1.75} />
             <span className="absolute top-0.5 right-0.5 h-4 min-w-4 px-1 rounded-full bg-primary text-on-primary text-[10px] font-semibold leading-none inline-flex items-center justify-center tabular-nums">
-              2
+              {wishlistCount}
             </span>
           </Link>
 
           {/* Mobile Bag Icon with Lime Badge */}
-          <Link
-            to="/cart"
+          <button
+            type="button"
             aria-label="Shopping bag"
-            className="md:hidden relative h-9 w-9 inline-flex items-center justify-center text-primary hover:bg-surface-container rounded-full transition-colors duration-150"
+            onClick={() => dispatch(openCartDrawer())}
+            className="md:hidden relative h-9 w-9 inline-flex items-center justify-center text-primary hover:bg-surface-container rounded-full transition-colors duration-150 cursor-pointer"
           >
             <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.75} />
             <span className="absolute top-0.5 right-0.5 h-4 min-w-4 px-1 rounded-full bg-accent text-on-accent border border-primary text-[10px] font-semibold leading-none inline-flex items-center justify-center tabular-nums">
-              2
+              {cartCount}
             </span>
-          </Link>
+          </button>
 
           {/* Desktop Bag Button */}
-          <Link
-            to="/cart"
-            className="hidden md:inline-flex items-center gap-2 border border-outline-strong bg-surface px-3.5 py-2 text-xs font-medium text-primary hover:bg-surface-container transition-colors duration-150 tabular-nums"
+          <button
+            type="button"
+            onClick={() => dispatch(openCartDrawer())}
+            className="hidden md:inline-flex items-center gap-2 border border-outline-strong bg-surface px-3.5 py-2 text-xs font-medium text-primary hover:bg-surface-container transition-colors duration-150 tabular-nums cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4" strokeWidth={1.75} />
-            <span>Bag (2)</span>
-          </Link>
+            <span>Bag ({cartCount})</span>
+          </button>
         </div>
       </Container>
 
@@ -142,7 +150,7 @@ export default function Navbar() {
                 }`
               }
             >
-              Wishlist (2)
+              Wishlist ({wishlistCount})
             </NavLink>
           </Container>
         </nav>

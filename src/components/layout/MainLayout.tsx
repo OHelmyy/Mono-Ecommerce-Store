@@ -1,7 +1,8 @@
-import { Outlet } from "react-router";
-import AnnouncementBar from "./AnnouncementBar";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import { Outlet } from 'react-router'
+import { CartDrawer } from '../cart/CartDrawer'
+import AnnouncementBar from './AnnouncementBar'
+import Footer from './Footer'
+import Navbar from './Navbar'
 
 export function MainLayout() {
   return (
@@ -12,6 +13,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <CartDrawer />
     </div>
   );
 }

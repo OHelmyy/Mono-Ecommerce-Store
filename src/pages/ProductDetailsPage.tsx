@@ -5,13 +5,20 @@ import { toast } from 'sonner'
 import { ProductGrid } from '../components/product/ProductGrid'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
+import { addToCart } from '../features/cart/cartSlice'
+import {
+  selectIsInWishlist,
+  toggleWishlist,
+} from '../features/wishlist/wishlistSlice'
 import {
   useGetProductByIdQuery,
   useGetProductsByCategoryQuery,
 } from '../services/productsApi'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
 
 export function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>()
+  const dispatch = useAppDispatch()
   const [selectedImage, setSelectedImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
 
@@ -30,6 +37,8 @@ export function ProductDetailsPage() {
     { category: product?.category ?? '', limit: 5, skip: 0 },
     { skip: !product?.category },
   )
+
+  const isInWishlist = useAppSelector(selectIsInWishlist(product?.id ?? -1))
 
   if (isLoading) {
     return (
@@ -80,11 +89,19 @@ export function ProductDetailsPage() {
     .slice(0, 4)
 
   function handleAddToBag() {
-    toast.success(`Added ${quantity} x ${product?.title} to your bag.`)
+    if (!product) return
+    dispatch(addToCart({ product, quantity }))
+    toast.success(`Added ${quantity} × ${product.title} to your bag.`)
   }
 
   function handleSaveToWishlist() {
-    toast.success(`Saved ${product?.title} to your wishlist.`)
+    if (!product) return
+    dispatch(toggleWishlist(product))
+    toast.success(
+      isInWishlist
+        ? `Removed ${product.title} from your wishlist.`
+        : `Saved ${product.title} to your wishlist.`,
+    )
   }
 
   return (
