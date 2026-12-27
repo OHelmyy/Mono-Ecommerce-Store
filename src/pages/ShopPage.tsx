@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { ProductGrid } from '../components/product/ProductGrid'
@@ -45,13 +45,22 @@ export function ShopPage() {
   const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1)
 
   const [searchInput, setSearchInput] = useState(query)
+  const [prevQuery, setPrevQuery] = useState(query)
+  const debounceRef = useRef<number | null>(null)
 
-  // Debounce search input -> URL param
-  useEffect(() => {
-    const trimmed = searchInput.trim()
-    if (trimmed === query) return
+  // Sync local input when URL `q` changes externally (e.g. from Navbar search)
+  if (query !== prevQuery) {
+    setPrevQuery(query)
+    setSearchInput(query)
+  }
 
-    const timer = window.setTimeout(() => {
+  function handleSearchChange(value: string) {
+    setSearchInput(value)
+    if (debounceRef.current) {
+      window.clearTimeout(debounceRef.current)
+    }
+    debounceRef.current = window.setTimeout(() => {
+      const trimmed = value.trim()
       const next = new URLSearchParams(searchParams)
       if (trimmed) {
         next.set('q', trimmed)
@@ -62,9 +71,7 @@ export function ShopPage() {
       next.set('page', '1')
       setSearchParams(next, { replace: true })
     }, 350)
-
-    return () => window.clearTimeout(timer)
-  }, [searchInput, query, searchParams, setSearchParams])
+  }
 
   const skip = (page - 1) * PAGE_SIZE
   const { sortBy, order } = parseSort(sort)
@@ -149,9 +156,9 @@ export function ShopPage() {
             strokeWidth={1.75}
           />
           <input
-            type="search"
+            type="text"
             value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Search pieces..."
             aria-label="Search products"
             className="w-full h-10 pl-10 pr-9 bg-surface border border-outline rounded-xs text-sm text-on-surface placeholder:text-secondary-text focus:outline-none focus:border-outline-strong"
@@ -159,7 +166,7 @@ export function ShopPage() {
           {searchInput && (
             <button
               type="button"
-              onClick={() => setSearchInput('')}
+              onClick={() => handleSearchChange('')}
               aria-label="Clear search"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary-text hover:text-primary cursor-pointer"
             >

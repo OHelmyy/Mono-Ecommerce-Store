@@ -72,13 +72,13 @@ export function OrderConfirmationPage() {
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <Link
             to="/orders"
-            className="flex-1 inline-flex items-center justify-center h-11 px-5 bg-surface border border-outline-strong text-on-surface text-sm font-medium rounded-xs hover:bg-surface-container transition-colors"
+            className="w-full sm:flex-1 inline-flex items-center justify-center min-h-11 px-5 py-3 bg-surface border border-outline-strong text-on-surface text-sm font-medium rounded-xs hover:bg-surface-container transition-colors"
           >
             View Order History
           </Link>
           <Link
             to="/shop"
-            className="flex-1 inline-flex items-center justify-center h-11 px-5 bg-primary text-on-primary text-sm font-medium rounded-xs hover:bg-primary-hover transition-colors"
+            className="w-full sm:flex-1 inline-flex items-center justify-center min-h-11 px-5 py-3 bg-primary text-on-primary text-sm font-medium rounded-xs hover:bg-primary-hover transition-colors"
           >
             Continue Shopping
           </Link>

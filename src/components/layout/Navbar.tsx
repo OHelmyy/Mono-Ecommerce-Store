@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { Link, NavLink } from "react-router";
+import { useState, type FormEvent } from 'react'
+import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router'
 import { openCartDrawer, selectCartCount } from "../../features/cart/cartSlice";
 import { selectWishlistCount } from "../../features/wishlist/wishlistSlice";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
@@ -9,15 +9,29 @@ import { Container } from "../ui/Container";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/shop", label: "Shop" },
-  { to: "/collections", label: "Collections" },
   { to: "/about", label: "About" },
 ];
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const dispatch = useAppDispatch();
-  const cartCount = useAppSelector(selectCartCount);
-  const wishlistCount = useAppSelector(selectWishlistCount);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const cartCount = useAppSelector(selectCartCount)
+  const wishlistCount = useAppSelector(selectWishlistCount)
+
+  function handleSearchSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const trimmed = searchQuery.trim()
+    setSearchOpen(false)
+    if (trimmed) {
+      navigate(`/shop?q=${encodeURIComponent(trimmed)}`)
+      setSearchQuery('')
+    } else {
+      navigate('/shop')
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 bg-background border-b border-outline">
@@ -73,6 +87,8 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Search products"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((prev) => !prev)}
             className="h-9 w-9 inline-flex items-center justify-center text-primary hover:bg-surface-container rounded-full transition-colors duration-150 cursor-pointer"
           >
             <Search className="h-[18px] w-[18px]" strokeWidth={1.75} />
@@ -114,6 +130,46 @@ export default function Navbar() {
           </button>
         </div>
       </Container>
+
+      {/* Inline Search Bar */}
+      {searchOpen && (
+        <div className="border-t border-outline bg-surface">
+          <Container className="py-3">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center gap-2"
+            >
+              <Search
+                className="w-4 h-4 text-secondary-text shrink-0"
+                strokeWidth={1.75}
+              />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search shirts, dresses, bags, eyewear..."
+                aria-label="Search catalog"
+                className="flex-1 h-9 bg-transparent text-sm text-on-surface placeholder:text-secondary-text focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="h-9 px-4 bg-primary text-on-primary text-xs font-medium rounded-xs hover:bg-primary-hover transition-colors cursor-pointer"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                className="h-9 w-9 inline-flex items-center justify-center text-secondary-text hover:text-primary cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </form>
+          </Container>
+        </div>
+      )}
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
